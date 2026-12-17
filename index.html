@@ -27,7 +27,6 @@
       position: relative;
     }
 
-    /* خلفية نجوم/قلوب ناعمة */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -58,7 +57,6 @@
       }
     }
 
-    /* الكارت الرئيسي */
     .card {
       position: relative;
       z-index: 1;
@@ -129,7 +127,6 @@
       margin-bottom: 24px;
     }
 
-    /* زر القلب */
     .heart-btn {
       width: 92px;
       height: 92px;
@@ -164,7 +161,6 @@
       }
     }
 
-    /* أزرار الاختيار */
     .btn-group {
       display: flex;
       gap: 14px;
@@ -199,7 +195,6 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    /* مشغّل الصوت */
     .voice-box {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 182, 193, 0.25);
@@ -293,7 +288,6 @@
   </div>
 
   <script>
-    // خلفية قلوب ونجوم خفيفة
     const bg = document.getElementById('floatingBg');
     const symbols = ['💗', '✨', '🌸', '💕'];
     for (let i = 0; i < 16; i++) {
@@ -321,9 +315,21 @@
 
     const audio = document.getElementById('voiceAudio');
     const playBtn = document.getElementById('playToggle');
+    let skippedIntro = false;
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (!skippedIntro && audio.duration > 0.6) {
+        audio.currentTime = 0.5;
+        skippedIntro = true;
+      }
+    });
 
     function showVoice() {
       goTo('screen4');
+      if (!skippedIntro && audio.duration > 0.6) {
+        audio.currentTime = 0.5;
+        skippedIntro = true;
+      }
       audio.play().then(() => {
         playBtn.textContent = '⏸️ إيقاف مؤقت';
       }).catch(() => {
